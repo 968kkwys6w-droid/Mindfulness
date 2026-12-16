@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9eee5">
+<meta name="description" content="MINDGARDEN — пространство для медитации, йоги и осознанной жизни.">
+<title>MINDGARDEN — Find your inner balance</title>
+<style>
+:root{--bg:#edf1e9;--paper:#f8f8f2;--ink:#283c32;--muted:#758278;--green:#526b58;--sage:#dce6d8;--line:#dce3d8;--sand:#e9e1d2;--shadow:0 12px 35px #263b2b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em}button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px 24px 100px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-size:21px}.brand-name{font-family:Georgia,serif;font-size:22px;letter-spacing:.13em}.brand-tag{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:3px}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn,.lang-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 13px}.lang-btn{font-size:12px;font-weight:700}.hero{background:linear-gradient(115deg,#dfe9dc,#e8eadf 62%,#e9e1d2);border-radius:26px;padding:34px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;min-height:265px;overflow:hidden;position:relative}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700}.hero h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,55px);font-weight:400;line-height:1.04;margin:14px 0}.hero p{color:#607064;max-width:440px;line-height:1.65;font-size:14px}.primary{background:var(--green);color:white;border:0;border-radius:999px;padding:13px 19px;font-weight:650;box-shadow:0 6px 15px #526b5828}.secondary{background:transparent;border:1px solid #aebdaf;color:var(--green);border-radius:999px;padding:12px 17px;font-weight:600}.hero-art{min-height:190px;position:relative;display:grid;place-items:center}.sun{width:145px;height:145px;border-radius:50%;background:#e8d8b8;position:absolute;top:15px;right:24%;opacity:.9}.mountain{position:absolute;bottom:0;width:100%;height:145px;background:#aabca7;clip-path:polygon(0 100%,0 72%,24% 26%,42% 65%,66% 8%,100% 70%,100% 100%)}.mountain:after{content:"";position:absolute;inset:30px 0 0;background:#7f9984;clip-path:polygon(0 100%,20% 54%,38% 82%,64% 18%,100% 100%)}.hero-stem{position:absolute;bottom:0;right:10%;font-size:80px;opacity:.65;transform:rotate(-12deg)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:32px 0 15px}.section-head h2{font:400 25px Georgia,serif;margin:0}.section-head span{font-size:12px;color:var(--muted)}.daily{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow)}.daily-left{display:flex;align-items:center;gap:16px}.daily-icon{width:54px;height:54px;border-radius:17px;background:var(--sage);display:grid;place-items:center;font-size:24px}.daily h3{margin:0 0 5px;font:400 20px Georgia,serif}.daily p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.daily .primary{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;min-height:130px;text-align:left;color:var(--ink);transition:.2s}.tile:hover,.practice:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.tile .emoji{font-size:25px;display:block;margin-bottom:15px}.tile strong{font:400 18px Georgia,serif;display:block;margin-bottom:5px}.tile small{color:var(--muted);font-size:11px}
+.page{display:none}.page.active{display:block}.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#f8f8f2ee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:clamp(14px,5vw,65px);padding:11px 12px calc(11px + env(safe-area-inset-bottom))}.nav button{border:0;background:transparent;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}.nav button b{font-size:19px;font-weight:400}.nav button.active{color:var(--green);font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px;color:var(--muted);font-size:12px}.chip.active{background:var(--green);border-color:var(--green);color:#fff}.library-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.practice{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;transition:.2s}.practice-top{display:flex;justify-content:space-between;align-items:center}.practice-icon{font-size:26px}.fav{border:0;background:transparent;font-size:19px;color:#a0aa9f}.fav.on{color:#a76f58}.practice h3{font:400 19px Georgia,serif;margin:15px 0 7px}.practice p{font-size:12px;line-height:1.55;color:var(--muted);min-height:38px}.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin:13px 0}.practice .secondary{padding:9px 14px;font-size:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;margin-top:18px}.panel h2{font:400 26px Georgia,serif;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.timer-wrap{text-align:center;padding:25px 0}.timer-circle{width:220px;height:220px;border-radius:50%;margin:0 auto 20px;border:1px solid #cbd8c9;display:grid;place-items:center;background:radial-gradient(circle,#f9faf5 56%,#e2eadf 57%);box-shadow:inset 0 0 0 9px #f0f3eb}.timer-time{font:400 48px Georgia,serif}.timer-label{font-size:11px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.field{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.field select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--ink)}
+.breath-orb{width:210px;height:210px;border-radius:50%;margin:22px auto;background:radial-gradient(circle at 35% 30%,#eaf0e4,#b9cbb7);display:grid;place-items:center;box-shadow:0 0 0 18px #e6ede3;transition:transform 4s ease-in-out}.breath-orb.inhale{transform:scale(1.22)}.breath-orb.exhale{transform:scale(.84)}.breath-orb span{font:400 21px Georgia,serif;color:#3e5946}
+.progress-row{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;min-width:130px;background:var(--sage);border-radius:15px;padding:17px}.stat strong{font:400 27px Georgia,serif;display:block}.stat small{color:var(--muted);font-size:11px}.empty{text-align:center;padding:35px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#1f3028a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal.open{display:flex}.modal-card{max-width:470px;width:100%;background:var(--paper);border-radius:23px;padding:25px;max-height:85vh;overflow:auto}.modal-card h2{font:400 27px Georgia,serif;margin:8px 0}.close{float:right;border:0;background:var(--sage);border-radius:50%;width:34px;height:34px;font-size:18px}.step{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#304b39;color:white;padding:11px 17px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:40}.toast.show{opacity:1}
+@media(max-width:760px){.app{padding:16px 15px 100px}.hero{grid-template-columns:1fr;padding:25px;min-height:0}.hero-art{min-height:130px}.sun{width:105px;height:105px}.mountain{height:110px}.grid{grid-template-columns:repeat(2,1fr)}.library-grid{grid-template-columns:repeat(2,1fr)}.daily{align-items:flex-start;flex-direction:column}.daily .primary{align-self:flex-start}.section-head{margin-top:27px}.brand-name{font-size:19px}}
+@media(max-width:390px){.library-grid{grid-template-columns:1fr}.nav{gap:7px}.nav button{min-width:49px}.nav button span{font-size:10px}}
+
+/* MINDGARDEN — professional wellness visual system */
+:root{
+ --bg:#f4f5f0;--paper:#fffefa;--ink:#24352d;--muted:#78847b;
+ --green:#486553;--sage:#e7eee6;--line:#e6e9e2;--sand:#eee9df;
+ --shadow:0 16px 42px rgba(37,54,43,.07);
+}
+body{background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;color:var(--ink)}
+.app{max-width:1240px;padding:26px 34px 112px}
+.topbar{margin-bottom:34px}
+.logo{width:44px;height:44px;background:#486553;font-size:19px;box-shadow:0 5px 16px #48655322}
+.brand-name{font-family:Georgia,"Times New Roman",serif;font-size:21px;letter-spacing:.18em;font-weight:500}
+.brand-tag{font-size:9px;letter-spacing:.19em;color:#879188}
+.hero{background:linear-gradient(112deg,#e7eee6 0%,#edf0e9 56%,#f0ece3 100%);border:1px solid #e1e8df;border-radius:28px;padding:44px 48px;min-height:320px;box-shadow:var(--shadow)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(39px,5vw,59px);line-height:1.08;letter-spacing:-.035em;color:#263c30;margin:18px 0 15px}
+.hero p{font-size:15px;line-height:1.8;color:#68776c;max-width:420px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#6d826f}
+.primary{background:#486553;padding:14px 21px;font-size:13px;letter-spacing:.01em;box-shadow:0 7px 18px #48655320;transition:transform .2s,background .2s}
+.primary:hover{background:#395542;transform:translateY(-1px)}
+.secondary{border-color:#cbd6ca;padding:11px 16px;font-size:12px;background:#fffefa}
+.hero-art{min-height:220px}
+.sun{width:166px;height:166px;background:#e8d9bd;top:3px;right:26%;opacity:.85}
+.mountain{height:170px;background:#b8c8b5}
+.mountain:after{background:#8da58f}
+.hero-stem{font-size:94px;right:9%;opacity:.48}
+.section-head{margin:38px 0 17px}
+.section-head h2{font-size:27px;letter-spacing:-.025em;color:#2d4034}
+.section-head span{font-size:9px;letter-spacing:.17em}
+.daily{padding:23px 25px;border-radius:20px;box-shadow:0 7px 24px rgba(37,54,43,.035)}
+.daily-icon{width:58px;height:58px;border-radius:18px;background:#edf2eb;font-size:25px}
+.daily h3{font-size:21px;color:#2d4034}
+.daily p{font-size:12px}
+.grid{gap:15px}
+.tile{border-radius:19px;padding:20px;min-height:145px;background:#fffefa;box-shadow:0 4px 18px rgba(37,54,43,.025);transition:transform .2s,box-shadow .2s,border-color .2s}
+.tile:hover{border-color:#cbd8ca;transform:translateY(-3px);box-shadow:var(--shadow)}
+.tile .emoji{font-size:24px;margin-bottom:19px}
+.tile strong{font-size:19px;letter-spacing:-.02em}
+.tile small{font-size:11px}
+.stat{background:#e8eee6;border:1px solid #e0e8df;padding:19px;border-radius:17px}
+.stat strong{font-family:Georgia,serif;font-size:31px;color:#385542}
+.stat small{font-size:9px;letter-spacing:.13em}
+.nav{background:rgba(255,254,250,.94);border-top:1px solid #e5e9e1;backdrop-filter:blur(20px);padding-top:13px}
+.nav button{font-size:10px;letter-spacing:.02em;gap:5px}
+.nav button b{font-size:20px}
+.nav button.active{color:#486553}
+.library-grid{gap:16px}
+.practice{padding:20px;border-radius:19px;box-shadow:0 4px 18px rgba(37,54,43,.025)}
+.practice h3{font-size:20px;letter-spacing:-.02em}
+.practice p{line-height:1.7;min-height:42px}
+.practice .secondary{border-radius:999px}
+.chip{background:#fffefa;border-color:#e1e7df;padding:10px 16px}
+.chip.active{background:#486553;border-color:#486553}
+.panel{border-radius:22px;padding:27px;box-shadow:0 5px 22px rgba(37,54,43,.035)}
+.panel h2{font-size:28px}
+.timer-circle{width:238px;height:238px;border-color:#d5e0d4;background:radial-gradient(circle,#fffefa 57%,#e9f0e7 58%);box-shadow:inset 0 0 0 10px #f4f6f0,0 8px 24px #4865530b}
+.timer-time{font-size:53px;color:#344b3b}
+.breath-orb{background:radial-gradient(circle at 35% 30%,#f1f5ed,#bdcfbd);box-shadow:0 0 0 18px #edf2eb}
+.modal-card{border:1px solid #e7e9e2;box-shadow:0 22px 70px #15251c30}
+.icon-btn,.lang-btn{background:#fffefa;border-color:#e3e8e0}
+button:focus-visible{outline:3px solid #a7bba7;outline-offset:3px}
+@media(max-width:760px){
+ .app{padding:16px 16px 105px}
+ .hero{padding:29px 25px;border-radius:23px;min-height:0}
+ .hero h1{font-size:42px}
+ .hero-art{min-height:150px}
+ .mountain{height:125px}
+ .section-head{margin-top:30px}
+ .tile{min-height:137px;padding:17px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">蓮</div><div><div class="brand-name">MINDGARDEN</div><div class="brand-tag" data-i18n="tagline">ПРОСТРАНСТВО ВНУТРЕННЕГО БАЛАНСА</div></div></div>
+  <div class="top-actions"><button class="icon-btn" id="soundToggle" title="Sound">♫</button><button class="lang-btn" id="langBtn">EN</button></div>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div><div class="eyebrow" data-i18n="eyebrow">ПАУЗА · ДЫХАНИЕ · ПРИСУТСТВИЕ</div><h1 data-i18n="heroTitle">Вернись к себе.<br>В своём ритме.</h1><p data-i18n="heroText">Небольшое пространство тишины посреди большого дня. Выбери практику и удели время себе.</p><button class="primary" onclick="showPage('library')" data-i18n="explore">Исследовать практики →</button></div>
+    <div class="hero-art"><div class="sun"></div><div class="mountain"></div><div class="hero-stem">🌾</div></div>
+  </div>
+  <div class="section-head"><h2 data-i18n="today">Твоя тихая пауза</h2><span data-i18n="dailyPick">ПОДБОРКА ДНЯ</span></div>
+  <div class="daily"><div class="daily-left"><div class="daily-icon">🪷</div><div><h3 data-i18n="dailyTitle">Возвращение к настоящему</h3><p data-i18n="dailyDesc">Мягкая практика осознанности · 5 минут</p></div></div><button class="primary" onclick="openPractice('present')" data-i18n="begin">Начать</button></div>
+  <div class="section-head"><h2 data-i18n="discover">Что тебе нужно сегодня?</h2><span data-i18n="choose">ВЫБЕРИ НАПРАВЛЕНИЕ</span></div>
+  <div class="grid">
+    <button class="tile" onclick="filterAndGo('Meditation')"><span class="emoji">🧘</span><strong data-i18n="meditation">Медитация</strong><small data-i18n="medSub">Тишина внутри</small></button>
+    <button class="tile" onclick="filterAndGo('Yoga')"><span class="emoji">🌿</span><strong data-i18n="yoga">Йога</strong><small data-i18n="yogaSub">Движение с вниманием</small></button>
+    <button class="tile" onclick="showPage('breathing')"><span class="emoji">🌬️</span><strong data-i18n="breathing">Дыхание</strong><small data-i18n="breathSub">Найди свой ритм</small></button>
+    <button class="tile" onclick="filterAndGo('Sleep')"><span class="emoji">🌙</span><strong data-i18n="sleep">Сон</strong><small data-i18n="sleepSub">Мягкое завершение дня</small></button>
+  </div>
+  <div class="section-head"><h2 data-i18n="gentle">Маленькие шаги — тоже путь</h2></div>
+  <div class="progress-row"><div class="stat"><strong id="homeMinutes">0</strong><small data-i18n="minutesDone">МИНУТ ПРАКТИКИ</small></div><div class="stat"><strong id="homeSessions">0</strong><small data-i18n="sessionsDone">ЗАВЕРШЁННЫХ ЗАНЯТИЙ</small></div><div class="stat"><strong id="homeFavorites">0</strong><small data-i18n="saved">ИЗБРАННОЕ</small></div></div>
+</section>
+
+<section class="page" id="library">
+  <div class="eyebrow" data-i18n="libraryEyebrow">ТВОЯ БИБЛИОТЕКА</div><h1 style="font:400 38px Georgia,serif;margin:10px 0" data-i18n="libraryTitle">Практики для каждого состояния</h1><p class="muted" data-i18n="libraryText">Не нужно делать всё. Выбери то, что подходит именно сейчас.</p>
+  <div class="toolbar" id="filters"></div><div class="library-grid" id="libraryGrid"></div>
+</section>
+
+<section class="page" id="breathing">
+  <div class="eyebrow" data-i18n="breathEyebrow">ОСОЗНАННОЕ ДЫХАНИЕ</div><h1 style="font:400 38px Georgia,serif;margin:10px 0" data-i18n="breathTitle">Следуй за дыханием</h1><p class="muted" data-i18n="breathText">Дыши естественно, без усилия. Если становится некомфортно, вернись к обычному дыханию.</p>
+  <div class="panel" style="text-align:center"><div class="field" style="justify-content:center"><span data-i18n="pattern">Ритм</span><select id="breathPattern"><option value="4-4">4 · 4 — Ровное дыхание</option><option value="4-6">4 · 6 — Мягкий выдох</option><option value="5-5">5 · 5 — Равномерно</option></select></div><div class="breath-orb" id="breathOrb"><span id="breathLabel">Готов?</span></div><div class="muted" id="breathCount">—</div><div class="controls"><button class="primary" id="breathStart" data-i18n="startBreath">Начать</button><button class="secondary" id="breathStop" data-i18n="stop">Остановить</button></div></div>
+</section>
+
+<section class="page" id="timer">
+  <div class="eyebrow" data-i18n="medTimer">ТИХОЕ ВРЕМЯ</div><h1 style="font:400 38px Georgia,serif;margin:10px 0" data-i18n="timerTitle">Таймер медитации</h1><p class="muted" data-i18n="timerText">Устройся удобно. Здесь не нужно ничего достигать.</p>
+  <div class="panel timer-wrap"><div class="timer-circle"><div><div class="timer-time" id="timerDisplay">05:00</div><div class="timer-label" data-i18n="remaining">ОСТАЛОСЬ</div></div></div><div class="field" style="justify-content:center;margin-bottom:18px"><span data-i18n="duration">Длительность</span><select id="duration"><option value="3">3 минуты</option><option value="5" selected>5 минут</option><option value="10">10 минут</option><option value="15">15 минут</option><option value="20">20 минут</option></select></div><div class="controls"><button class="primary" id="timerStart" data-i18n="start">Начать</button><button class="secondary" id="timerReset" data-i18n="reset">Сбросить</button></div><p class="muted" id="timerStatus" style="margin-top:17px" data-i18n="timerHint">Можно закрыть глаза и просто быть.</p></div>
+</section>
+
+<section class="page" id="progress">
+  <div class="eyebrow" data-i18n="yourJourney">ТВОЙ ПУТЬ</div><h1 style="font:400 38px Georgia,serif;margin:10px 0" data-i18n="progressTitle">Твой сад привычек</h1><p class="muted" data-i18n="progressText">Отмечай маленькие шаги. Здесь нет оценок и соревнования.</p>
+  <div class="progress-row" style="margin-top:22px"><div class="stat"><strong id="totalMinutes">0</strong><small data-i18n="totalMinutes">ВСЕГО МИНУТ</small></div><div class="stat"><strong id="totalSessions">0</strong><small data-i18n="totalSessions">ПРАКТИК</small></div><div class="stat"><strong id="favoriteCount">0</strong><small data-i18n="favorites">СОХРАНЕНО</small></div></div>
+  <div class="panel"><h2 data-i18n="history">История практик</h2><div id="historyList" class="muted"></div></div>
+  <div class="panel"><h2 data-i18n="savedPractices">Избранные практики</h2><div id="favoriteList" class="muted"></div></div>
+</section>
+
+<section class="page" id="profile">
+  <div class="eyebrow" data-i18n="settings">НАСТРОЙКИ</div><h1 style="font:400 38px Georgia,serif;margin:10px 0" data-i18n="profileTitle">Твоё пространство</h1>
+  <div class="panel"><h2 data-i18n="language">Язык</h2><p class="muted" data-i18n="languageText">Выбери язык приложения.</p><button class="secondary" onclick="toggleLanguage()">RU / EN</button></div>
+  <div class="panel"><h2 data-i18n="about">О MINDGARDEN</h2><p class="muted" data-i18n="aboutText">MINDGARDEN — спокойное цифровое пространство для медитации, движения и осознанности. Практикуй в своём темпе. Тебе не нужно быть идеальным.</p></div>
+  <div class="panel"><h2 data-i18n="data">Твои данные</h2><p class="muted" data-i18n="dataText">Избранное и история занятий хранятся только в этом браузере на твоём устройстве.</p><button class="secondary" id="clearData" data-i18n="clear">Очистить мои данные</button></div>
+</section>
+</main>
+</div>
+
+<nav class="nav">
+<button class="active" data-page="home"><b>⌂</b><span data-i18n="navHome">Главная</span></button>
+<button data-page="library"><b>◫</b><span data-i18n="navLibrary">Практики</span></button>
+<button data-page="timer"><b>◷</b><span data-i18n="navTimer">Таймер</span></button>
+<button data-page="progress"><b>⌁</b><span data-i18n="navProgress">Прогресс</span></button>
+<button data-page="profile"><b>○</b><span data-i18n="navProfile">Профиль</span></button>
+</nav>
+<div class="modal" id="practiceModal"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div class="eyebrow" id="modalCategory">MEDITATION</div><h2 id="modalTitle"></h2><p class="muted" id="modalDesc"></p><div id="modalSteps"></div><div class="controls" style="margin-top:18px"><button class="primary" id="completePractice">Завершить практику</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const data=[
+{id:'present',cat:'Meditation',icon:'🪷',min:5,title:['Возвращение к настоящему','Return to the Present'],desc:['Мягкая практика, чтобы заметить настоящий момент.','A gentle practice to notice the present moment.'],steps:[['Устройся удобно и почувствуй опору под собой.','Get comfortable and feel the support beneath you.'],['Заметь три звука вокруг. Не оценивай их.','Notice three sounds around you. Do not judge them.'],['Обрати внимание на дыхание таким, какое оно есть.','Notice your breath just as it is.'],['Если мысли отвлекают, мягко возвращай внимание.','When thoughts wander, gently return your attention.'],['Побудь ещё несколько мгновений в тишине.','Rest in silence for a few more moments.']]},
+{id:'body',cat:'Meditation',icon:'🌱',min:10,title:['Сканирование тела','Body Scan'],desc:['Постепенно перенеси внимание к разным частям тела.','Gently bring awareness to different parts of your body.'],steps:[['Сядь или ляг в удобном положении.','Sit or lie down comfortably.'],['Заметь ощущения в ступнях и ногах.','Notice sensations in your feet and legs.'],['Постепенно перемещай внимание вверх по телу.','Slowly move your attention up through your body.'],['Не пытайся ничего изменить — только наблюдай.','You do not need to change anything — just notice.']]},
+{id:'focus',cat:'Meditation',icon:'🕯️',min:7,title:['Мягкая концентрация','Gentle Focus'],desc:['Тренируй внимание без напряжения и самокритики.','Practice attention without strain or self-criticism.'],steps:[['Выбери один спокойный объект внимания.','Choose one calm object for your attention.'],['Наблюдай за дыханием или звуками.','Observe your breath or surrounding sounds.'],['Когда замечаешь отвлечение, спокойно возвращайся.','When you notice distraction, calmly return.']]},
+{id:'morning',cat:'Yoga',icon:'☀️',min:12,title:['Мягкое утро','Gentle Morning Yoga'],desc:['Неспешная последовательность для пробуждения тела.','A gentle sequence to wake up the body.'],steps:[['Начни с нескольких естественных вдохов.','Begin with a few natural breaths.'],['Мягко потянись вверх, не задерживая дыхание.','Reach upward gently without holding your breath.'],['Сделай круги плечами и плавные движения шеей.','Roll your shoulders and move your neck gently.'],['Выполни позу кошки-коровы в комфортной амплитуде.','Move through cat-cow at a comfortable range.'],['Заверши в спокойном положении.','Finish in a relaxed position.']]},
+{id:'evening',cat:'Yoga',icon:'🌙',min:15,title:['Вечернее расслабление','Evening Unwind'],desc:['Спокойная растяжка после насыщенного дня.','A calm stretch after a full day.'],steps:[['Подготовь коврик и приглуши свет.','Prepare your mat and soften the light.'],['Сделай мягкую растяжку плеч.','Gently stretch your shoulders.'],['Перейди к комфортной растяжке спины и бёдер.','Move into a comfortable back and hip stretch.'],['Отдохни в позе ребёнка, если она удобна.','Rest in child’s pose if it feels comfortable.']]},
+{id:'stretch',cat:'Yoga',icon:'🍃',min:8,title:['Осознанная растяжка','Mindful Stretch'],desc:['Небольшая практика движения без спешки.','A short movement practice without rushing.'],steps:[['Двигайся медленно и оставайся в комфортных пределах.','Move slowly and stay within a comfortable range.'],['Плавно потяни боковые поверхности тела.','Gently stretch the sides of your body.'],['Расслабь плечи и челюсть.','Relax your shoulders and jaw.']]},
+{id:'sleep',cat:'Sleep',icon:'🌌',min:10,title:['Переход ко сну','Drift into Rest'],desc:['Спокойная последовательность для завершения дня.','A quiet sequence to close the day.'],steps:[['Устройся в удобном положении и убери яркий свет.','Get comfortable and dim bright lights.'],['Отпусти необходимость решать что-либо прямо сейчас.','Let go of the need to solve anything right now.'],['Почувствуй точки соприкосновения тела с поверхностью.','Feel where your body meets the surface.'],['Позволь дыханию оставаться естественным.','Allow your breathing to stay natural.']]},
+{id:'gratitude',cat:'Mindfulness',icon:'🌼',min:5,title:['Три благодарности','Three Gratitudes'],desc:['Заметь три небольшие вещи, которые сегодня важны.','Notice three small things that matter today.'],steps:[['Вспомни один приятный момент дня.','Recall one pleasant moment from today.'],['Вспомни человека или событие, за которое благодарен.','Think of a person or event you appreciate.'],['Заметь что-то простое вокруг себя прямо сейчас.','Notice something simple around you right now.']]},
+{id:'walk',cat:'Mindfulness',icon:'🚶',min:10,title:['Осознанная прогулка','Mindful Walk'],desc:['Почувствуй шаги, воздух и пространство вокруг.','Notice your steps, the air, and the space around you.'],steps:[['Начни идти в удобном темпе.','Begin walking at a comfortable pace.'],['Почувствуй, как стопы касаются земли.','Feel your feet touch the ground.'],['Заметь цвета, звуки и движение вокруг.','Notice colors, sounds, and movement around you.']]},
+{id:'rain',cat:'Sleep',icon:'🌧️',min:20,title:['Тихий дождь','Quiet Rain'],desc:['Пауза для отдыха под воображаемый звук дождя.','A restful pause with the imagined sound of rain.'],steps:[['Устройся удобно.','Get comfortable.'],['Представь мягкий дождь за окном.','Imagine gentle rain outside.'],['С каждым выдохом отпускай лишнее напряжение.','With each exhale, release unnecessary tension.']]}
+];
+const translations={
+ru:{tagline:'ПРОСТРАНСТВО ВНУТРЕННЕГО БАЛАНСА',eyebrow:'ПАУЗА. ДЫХАНИЕ. ПРИСУТСТВИЕ.',heroTitle:'Вернись к себе.<br>В своём ритме.',heroText:'Небольшое пространство тишины посреди большого дня. Выбери практику и удели время себе.',explore:'Исследовать практики →',today:'Твоя тихая пауза',dailyPick:'ПОДБОРКА ДНЯ',dailyTitle:'Возвращение к настоящему',dailyDesc:'Мягкая практика осознанности · 5 минут',begin:'Начать',discover:'Что тебе нужно сегодня?',choose:'ВЫБЕРИ НАПРАВЛЕНИЕ',meditation:'Медитация',medSub:'Тишина внутри',yoga:'Йога',yogaSub:'Движение с вниманием',breathing:'Дыхание',breathSub:'Найди свой ритм',sleep:'Сон',sleepSub:'Мягкое завершение дня',gentle:'Маленькие шаги — тоже путь',minutesDone:'МИНУТ ПРАКТИКИ',sessionsDone:'ЗАВЕРШЁННЫХ ЗАНЯТИЙ',saved:'ИЗБРАННОЕ',libraryEyebrow:'ТВОЯ БИБЛИОТЕКА',libraryTitle:'Практики для каждого состояния',libraryText:'Не нужно делать всё. Выбери то, что подходит именно сейчас.',breathEyebrow:'ОСОЗНАННОЕ ДЫХАНИЕ',breathTitle:'Следуй за дыханием',breathText:'Дыши естественно, без усилия. Если становится некомфортно, вернись к обычному дыханию.',pattern:'Ритм',startBreath:'Начать',stop:'Остановить',medTimer:'ТИХОЕ ВРЕМЯ',timerTitle:'Таймер медитации',timerText:'Устройся удобно. Здесь не нужно ничего достигать.',remaining:'ОСТАЛОСЬ',duration:'Длительность',start:'Начать',reset:'Сбросить',timerHint:'Можно закрыть глаза и просто быть.',yourJourney:'ТВОЙ ПУТЬ',progressTitle:'Твой сад привычек',progressText:'Отмечай маленькие шаги. Здесь нет оценок и соревнования.',totalMinutes:'ВСЕГО МИНУТ',totalSessions:'ПРАКТИК',favorites:'СОХРАНЕНО',history:'История практик',savedPractices:'Избранные практики',settings:'НАСТРОЙКИ',profileTitle:'Твоё пространство',language:'Язык',languageText:'Выбери язык приложения.',about:'О MINDGARDEN',aboutText:'MINDGARDEN — спокойное цифровое пространство для медитации, движения и осознанности. Практикуй в своём темпе. Тебе не нужно быть идеальным.',data:'Твои данные',dataText:'Избранное и история занятий хранятся только в этом браузере на твоём устройстве.',clear:'Очистить мои данные',navHome:'Главная',navLibrary:'Практики',navTimer:'Таймер',navProgress:'Прогресс',navProfile:'Профиль',all:'Все',Meditation:'Медитация',Yoga:'Йога',Sleep:'Сон',Mindfulness:'Осознанность',open:'Открыть практику',done:'Завершить практику',minutes:'мин',completed:'Практика отмечена. Спасибо, что уделил(а) время себе.',emptyHistory:'Пока нет завершённых практик. Любое начало — уже шаг.',emptyFav:'Здесь появятся практики, которые ты сохранишь.',clearConfirm:'Удалить историю и избранное на этом устройстве?',cleared:'Локальные данные очищены.',timerDone:'Время практики завершено. Хорошая работа.',timerStarted:'Практика началась. Хорошего отдыха.',breathIn:'Вдох',breathOut:'Выдох',ready:'Готов?',cycle:'Цикл',noItems:'Практики не найдены.'},
+en:{tagline:'A SPACE FOR INNER BALANCE',eyebrow:'PAUSE. BREATHE. BE PRESENT.',heroTitle:'Come back to yourself.<br>At your own pace.',heroText:'A small space of quiet in the middle of a busy day. Choose a practice and make time for yourself.',explore:'Explore practices →',today:'Your quiet pause',dailyPick:'TODAY’S PICK',dailyTitle:'Return to the Present',dailyDesc:'A gentle mindfulness practice · 5 minutes',begin:'Begin',discover:'What do you need today?',choose:'CHOOSE A PATH',meditation:'Meditation',medSub:'Quiet within',yoga:'Yoga',yogaSub:'Move with awareness',breathing:'Breathing',breathSub:'Find your rhythm',sleep:'Sleep',sleepSub:'A gentle end to the day',gentle:'Small steps are still a journey',minutesDone:'MINUTES PRACTICED',sessionsDone:'SESSIONS COMPLETED',saved:'SAVED',libraryEyebrow:'YOUR LIBRARY',libraryTitle:'Practices for every state of mind',libraryText:'You don’t have to do it all. Choose what feels right now.',breathEyebrow:'MINDFUL BREATHING',breathTitle:'Follow your breath',breathText:'Breathe naturally, without forcing it. If you feel uncomfortable, return to your normal breathing.',pattern:'Pattern',startBreath:'Start',stop:'Stop',medTimer:'QUIET TIME',timerTitle:'Meditation timer',timerText:'Get comfortable. There is nothing to achieve here.',remaining:'REMAINING',duration:'Duration',start:'Start',reset:'Reset',timerHint:'Close your eyes and simply be.',yourJourney:'YOUR JOURNEY',progressTitle:'Your garden of habits',progressText:'Notice the small steps. There are no grades or competitions here.',totalMinutes:'TOTAL MINUTES',totalSessions:'PRACTICES',favorites:'SAVED',history:'Practice history',savedPractices:'Favorite practices',settings:'SETTINGS',profileTitle:'Your space',language:'Language',languageText:'Choose your app language.',about:'About MINDGARDEN',aboutText:'MINDGARDEN is a calm digital space for meditation, movement, and mindfulness. Practice at your own pace. You don’t need to be perfect.',data:'Your data',dataText:'Favorites and practice history are stored only in this browser on your device.',clear:'Clear my data',navHome:'Home',navLibrary:'Explore',navTimer:'Timer',navProgress:'Progress',navProfile:'Profile',all:'All',Meditation:'Meditation',Yoga:'Yoga',Sleep:'Sleep',Mindfulness:'Mindfulness',open:'Open practice',done:'Complete practice',minutes:'min',completed:'Practice saved. Thank you for making time for yourself.',emptyHistory:'No completed practices yet. Every beginning is a step.',emptyFav:'Practices you save will appear here.',clearConfirm:'Delete history and favorites on this device?',cleared:'Local data cleared.',timerDone:'Your practice time is complete. Well done.',timerStarted:'Your practice has begun. Rest well.',breathIn:'Breathe in',breathOut:'Breathe out',ready:'Ready?',cycle:'Cycle',noItems:'No practices found.'}
+};
+let lang=localStorage.getItem('mg_lang')||'ru',filter='All',activePractice=null;
+let favorites=JSON.parse(localStorage.getItem('mg_favs')||'[]'),history=JSON.parse(localStorage.getItem('mg_history')||'[]');
+const t=k=>translations[lang][k]||k;
+function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;if(translations[lang][k])el.innerHTML=translations[lang][k]});document.getElementById('langBtn').textContent=lang==='ru'?'EN':'RU';renderLibrary();renderStats();renderProgress()}
+function toggleLanguage(){lang=lang==='ru'?'en':'ru';localStorage.setItem('mg_lang',lang);applyLanguage()}
+document.getElementById('langBtn').onclick=toggleLanguage;
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='progress')renderProgress();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function filterAndGo(cat){filter=cat;showPage('library');renderLibrary()}
+function renderLibrary(){let filters=['All','Meditation','Yoga','Sleep','Mindfulness'];document.getElementById('filters').innerHTML=filters.map(f=>`<button class="chip ${filter===f?'active':''}" onclick="setFilter('${f}')">${t(f==='All'?'all':f)}</button>`).join('');let list=data.filter(d=>filter==='All'||d.cat===filter);document.getElementById('libraryGrid').innerHTML=list.length?list.map(d=>`<article class="practice"><div class="practice-top"><span class="practice-icon">${d.icon}</span><button class="fav ${favorites.includes(d.id)?'on':''}" onclick="toggleFav('${d.id}')" aria-label="Favorite">${favorites.includes(d.id)?'♥':'♡'}</button></div><h3>${d.title[lang==='ru'?0:1]}</h3><p>${d.desc[lang==='ru'?0:1]}</p><div class="meta"><span>${t(d.cat)}</span><span>${d.min} ${t('minutes')}</span></div><button class="secondary" onclick="openPractice('${d.id}')">${t('open')} →</button></article>`).join(''):`<div class="empty">${t('noItems')}</div>`}
+function setFilter(f){filter=f;renderLibrary()}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('mg_favs',JSON.stringify(favorites));renderLibrary();renderStats();renderProgress()}
+function openPractice(id){activePractice=data.find(d=>d.id===id);if(!activePractice)return;document.getElementById('modalCategory').textContent=t(activePractice.cat).toUpperCase();document.getElementById('modalTitle').textContent=activePractice.title[lang==='ru'?0:1];document.getElementById('modalDesc').textContent=activePractice.desc[lang==='ru'?0:1]+` · ${activePractice.min} ${t('minutes')}`;document.getElementById('modalSteps').innerHTML=activePractice.steps.map((s,i)=>`<div class="step"><b>${i+1}.</b> ${s[lang==='ru'?0:1]}</div>`).join('');document.getElementById('completePractice').textContent=t('done');document.getElementById('practiceModal').classList.add('open')}
+function closeModal(){document.getElementById('practiceModal').classList.remove('open')}
+document.getElementById('practiceModal').addEventListener('click',e=>{if(e.target.id==='practiceModal')closeModal()});
+document.getElementById('completePractice').onclick=()=>{if(!activePractice)return;history.unshift({id:activePractice.id,date:new Date().toISOString(),min:activePractice.min});localStorage.setItem('mg_history',JSON.stringify(history));closeModal();renderStats();renderProgress();toast(t('completed'))};
+function renderStats(){let mins=history.reduce((a,b)=>a+b.min,0);document.getElementById('homeMinutes').textContent=mins;document.getElementById('homeSessions').textContent=history.length;document.getElementById('homeFavorites').textContent=favorites.length;document.getElementById('totalMinutes').textContent=mins;document.getElementById('totalSessions').textContent=history.length;document.getElementById('favoriteCount').textContent=favorites.length}
+function renderProgress(){renderStats();document.getElementById('historyList').innerHTML=history.length?history.slice(0,12).map(h=>{let d=data.find(x=>x.id===h.id);return `<div class="step">${d?d.icon:''} ${d?d.title[lang==='ru'?0:1]:h.id} · ${h.min} ${t('minutes')} <span style="float:right">${new Date(h.date).toLocaleDateString(lang==='ru'?'ru-RU':'en-US')}</span></div>`}).join(''):`<div class="empty">${t('emptyHistory')}</div>`;let favs=data.filter(d=>favorites.includes(d.id));document.getElementById('favoriteList').innerHTML=favs.length?favs.map(d=>`<div class="step">${d.icon} ${d.title[lang==='ru'?0:1]} <button class="fav on" style="float:right" onclick="toggleFav('${d.id}')">♥</button></div>`).join(''):`<div class="empty">${t('emptyFav')}</div>`}
+let timerInterval=null,remaining=300,total=300;
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updateTimer(){document.getElementById('timerDisplay').textContent=formatTime(remaining)}
+document.getElementById('duration').onchange=e=>{pauseTimer();total=Number(e.target.value)*60;remaining=total;updateTimer()};
+function pauseTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+document.getElementById('timerStart').onclick=()=>{if(timerInterval){pauseTimer();document.getElementById('timerStart').textContent=t('start');return}if(remaining<=0){remaining=total;updateTimer()}document.getElementById('timerStart').textContent=lang==='ru'?'Пауза':'Pause';document.getElementById('timerStatus').textContent=t('timerStarted');timerInterval=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){pauseTimer();document.getElementById('timerStart').textContent=t('start');document.getElementById('timerStatus').textContent=t('timerDone');history.unshift({id:'present',date:new Date().toISOString(),min:Math.round(total/60)});localStorage.setItem('mg_history',JSON.stringify(history));renderStats();}},1000)};
+document.getElementById('timerReset').onclick=()=>{pauseTimer();remaining=total;updateTimer();document.getElementById('timerStart').textContent=t('start')};
+let breathInterval=null,breathPhase='in',breathSeconds=4,breathCycles=0;
+function stopBreath(){if(breathInterval)clearInterval(breathInterval);breathInterval=null;document.getElementById('breathOrb').className='breath-orb';document.getElementById('breathLabel').textContent=t('ready');document.getElementById('breathCount').textContent='—';document.getElementById('breathStart').textContent=t('startBreath')}
+document.getElementById('breathStart').onclick=()=>{if(breathInterval){stopBreath();return}let [a,b]=document.getElementById('breathPattern').value.split('-').map(Number);breathPhase='in';breathSeconds=a;breathCycles=0;let left=a;const tick=()=>{document.getElementById('breathLabel').textContent=breathPhase==='in'?t('breathIn'):t('breathOut');document.getElementById('breathOrb').className='breath-orb '+(breathPhase==='in'?'inhale':'exhale');document.getElementById('breathCount').textContent=left+' s · '+t('cycle')+' '+(breathCycles+1);left--;if(left<0){if(breathPhase==='in'){breathPhase='out';left=b}else{breathPhase='in';left=a;breathCycles++}}};tick();breathInterval=setInterval(tick,1000);document.getElementById('breathStart').textContent=t('stop')};
+document.getElementById('breathStop').onclick=stopBreath;
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+document.getElementById('clearData').onclick=()=>{if(confirm(t('clearConfirm'))){favorites=[];history=[];localStorage.removeItem('mg_favs');localStorage.removeItem('mg_history');renderStats();renderProgress();renderLibrary();toast(t('cleared'))}};
+let audioCtx=null,soundOn=false;document.getElementById('soundToggle').onclick=()=>{soundOn=!soundOn;document.getElementById('soundToggle').textContent=soundOn?'♫ ON':'♫';if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=528;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.08,audioCtx.currentTime+.3);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+2)}catch(e){}}};
+applyLanguage();updateTimer();
+</script>
+</body></html>
